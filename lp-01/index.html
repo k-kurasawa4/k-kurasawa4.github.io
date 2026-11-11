@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Web Coder Portfolio | HTML, CSS, JavaScript, WordPress"
+    />
+    <title>Web Coder Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand" aria-label="Web Coder Portfolio ホーム">
+          <span class="brand-mark">W</span>
+          <span class="brand-text">Web Coder</span>
+        </a>
+
+        <nav class="main-nav" aria-label="メインメニュー">
+          <a href="#features">Features</a>
+          <a href="#works">Works</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow">Web Coder Portfolio / HTML, CSS, JavaScript, WordPress</p>
+            <h1>
+              「デザインの意図を正確に形にし、<span class="accent">心地よい体験</span>をコードで届ける。」
+            </h1>
+            <p class="lead">
+              読みやすく、伝わりやすく、使いやすいWeb制作を丁寧に設計し、
+              企業やブランドの魅力を最大限に伝えるためのコーディングを提供します。
+            </p>
+            <div class="hero-actions">
+              <a href="#works" class="btn btn-primary">制作実績を見る</a>
+              <a href="#faq" class="btn btn-secondary">お問い合わせ</a>
+            </div>
+            <ul class="hero-meta" aria-label="実績と対応領域">
+              <li>7+ Years Experience</li>
+              <li>Responsive Design</li>
+              <li>WordPress Customization</li>
+            </ul>
+          </div>
+
+          <div class="hero-visual" aria-label="ポートフォリオのイメージカード">
+            <div class="visual-card main-card">
+              <div class="mini-label">Current Focus</div>
+              <h2>Elegant Web Experience</h2>
+              <div class="progress-block">
+                <span>UI / UX</span>
+                <div class="progress-bar"><span></span></div>
+              </div>
+              <div class="progress-block">
+                <span>Performance</span>
+                <div class="progress-bar"><span class="secondary"></span></div>
+              </div>
+            </div>
+            <div class="visual-badge">Available for Projects</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="features section-spacing">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Features</p>
+            <h2>心地よく、長く使えるWeb体験を。</h2>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">01</div>
+              <h3>丁寧なコーディング</h3>
+              <p>
+                セマンティックなHTML構造とCSS命名規則（BEM等）を意識した、保守性の高いコードを提供します。
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">02</div>
+              <h3>レスポンシブ &amp; パフォーマンス</h3>
+              <p>
+                スマートフォンから4Kモニターまで表示崩れなく、軽量で快適な表示速度を実現します。
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">03</div>
+              <h3>遊び心のあるUIアニメーション</h3>
+              <p>
+                微妙なホバーエフェクトやスムーズなスクロールなど、ユーザーの印象に残る演出を取り入れます。
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="works" class="works section-spacing">
+        <div class="container">
+          <div class="section-heading align-left">
+            <p class="eyebrow">Works / Products</p>
+            <h2>制作実績</h2>
+          </div>
+          <div id="worksGrid" class="works-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="faq" class="faq section-spacing">
+        <div class="container faq-wrap">
+          <div class="section-heading align-left">
+            <p class="eyebrow">FAQ</p>
+            <h2>よくある質問</h2>
+          </div>
+          <div id="faqList" class="faq-list" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© 2026 Web Coder Portfolio</p>
+        <a href="#top">Back to top</a>
+      </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
