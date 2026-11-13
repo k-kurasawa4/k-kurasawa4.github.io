@@ -1,0 +1,206 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color-scheme: dark;
+  background-image: radial-gradient(ellipse at top, rgba(51, 65, 85, 0.3), transparent 55%);
+}
+
+.panel {
+  animation: rise-in 420ms ease-out both;
+}
+
+.choice-pill {
+  min-height: 42px;
+  border: 1px solid #475569;
+  border-radius: 9999px;
+  background: #0f172a;
+  padding: 0.55rem 0.9rem;
+  color: #cbd5e1;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: border-color 150ms ease, color 150ms ease, background 150ms ease, transform 150ms ease;
+}
+
+.choice-pill:hover {
+  border-color: #fbbf24;
+  color: #fef3c7;
+}
+
+.choice-pill:active {
+  transform: scale(0.97);
+}
+
+.choice-pill.is-selected {
+  border-color: #f59e0b;
+  background: rgba(120, 53, 15, 0.45);
+  color: #fcd34d;
+  box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.15);
+}
+
+.field-control {
+  border: 1px solid #475569;
+  background: #0f172a;
+  color: #f1f5f9;
+  outline: none;
+}
+
+.field-control:focus {
+  border-color: #fbbf24;
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.15);
+}
+
+.theme-toggle {
+  border-color: #475569;
+  background: #1e293b;
+  color: #fcd34d;
+}
+
+.theme-toggle:hover {
+  border-color: #fbbf24;
+}
+
+.setting-value {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  letter-spacing: -0.07em;
+  white-space: nowrap;
+}
+
+.history-card {
+  animation: rise-in 260ms ease-out both;
+}
+
+button:focus-visible,
+label:focus-within {
+  outline: 2px solid #fcd34d;
+  outline-offset: 3px;
+}
+
+body[data-theme="day"] {
+  color-scheme: light;
+  background-color: #f1f5f9;
+  background-image: radial-gradient(ellipse at top, rgba(203, 213, 225, 0.55), transparent 58%);
+  color: #0f172a;
+}
+
+body[data-theme="day"] header {
+  border-color: #cbd5e1;
+  background-color: rgba(248, 250, 252, 0.94);
+}
+
+body[data-theme="day"] footer {
+  border-color: #cbd5e1;
+}
+
+[data-theme="day"] .panel {
+  border-color: #cbd5e1;
+  background-color: rgba(255, 255, 255, 0.94);
+}
+
+[data-theme="day"] [class~="bg-slate-900"],
+[data-theme="day"] [class~="bg-slate-900/70"],
+[data-theme="day"] [class~="bg-slate-900/80"] {
+  background-color: #f8fafc;
+}
+
+[data-theme="day"] [class~="border-slate-700"],
+[data-theme="day"] [class~="border-slate-600"] {
+  border-color: #cbd5e1;
+}
+
+[data-theme="day"] .text-slate-100,
+[data-theme="day"] .text-slate-200 {
+  color: #1e293b;
+}
+
+[data-theme="day"] .text-slate-300,
+[data-theme="day"] .text-slate-400 {
+  color: #475569;
+}
+
+[data-theme="day"] .text-slate-500 {
+  color: #64748b;
+}
+
+[data-theme="day"] .text-amber-300,
+[data-theme="day"] .text-amber-400 {
+  color: #92400e;
+}
+
+[data-theme="day"] .choice-pill {
+  border-color: #cbd5e1;
+  background: #fff;
+  color: #334155;
+}
+
+[data-theme="day"] .choice-pill:hover {
+  border-color: #d97706;
+  color: #78350f;
+}
+
+[data-theme="day"] .choice-pill.is-selected {
+  border-color: #d97706;
+  background: #fef3c7;
+  color: #78350f;
+}
+
+[data-theme="day"] .field-control {
+  border-color: #cbd5e1;
+  background: #fff;
+  color: #0f172a;
+}
+
+[data-theme="day"] .field-control:focus {
+  border-color: #d97706;
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+}
+
+[data-theme="day"] .theme-toggle {
+  border-color: #cbd5e1;
+  background: #fff;
+  color: #92400e;
+}
+
+[data-theme="day"] .theme-toggle:hover {
+  border-color: #d97706;
+}
+
+[data-theme="day"] .security-badge {
+  border-color: #a7f3d0;
+  background: #ecfdf5;
+  color: #065f46;
+}
+
+[data-theme="day"] #result-warning {
+  border-color: #fcd34d;
+  background: #fffbeb;
+  color: #78350f;
+}
+
+body[data-theme="day"] button:focus-visible,
+body[data-theme="day"] label:focus-within {
+  outline-color: #b45309;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

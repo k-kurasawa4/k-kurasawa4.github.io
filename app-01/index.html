@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="シーンに合わせた一眼レフの撮影設定を提案する、ローカル処理の撮影アシスタント。">
+  <title>CamGuide | マニュアル撮影アシスタント</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body class="min-h-screen bg-slate-900 text-slate-100 antialiased" data-theme="night">
+  <header class="border-b border-slate-800 bg-slate-950/80">
+    <div class="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <div>
+        <h1 class="text-2xl font-black tracking-tight text-amber-400">📷 CamGuide</h1>
+        <p class="mt-1 text-sm text-slate-400">マニュアル撮影アシスタント</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 sm:justify-end">
+        <button id="theme-toggle" class="theme-toggle rounded-full border px-3 py-2 text-xs font-semibold transition" type="button" aria-label="昼夜表示モードを切り替え" aria-pressed="false">☀️ 昼モードに切替</button>
+        <p class="security-badge self-start rounded-full border border-emerald-800 bg-emerald-950/60 px-3 py-2 text-xs font-medium text-emerald-300 sm:self-auto">
+          🔒 サーバー保存なし・完全ローカル処理
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl space-y-8 px-4 py-7 sm:px-6 sm:py-10">
+    <section class="panel rounded-2xl border border-slate-800 bg-slate-800/60 p-4 shadow-xl sm:p-6" aria-labelledby="input-title">
+      <div class="mb-6">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">撮影シーン</p>
+        <h2 id="input-title" class="mt-1 text-xl font-bold">今の状況を教えてください</h2>
+        <p class="mt-2 text-sm leading-6 text-slate-400">選択した内容から、撮影設定の目安を計算します。画像もメモもこの端末内だけで処理されます。</p>
+      </div>
+
+      <form id="settings-form" class="space-y-7">
+        <fieldset>
+          <legend class="mb-3 text-sm font-bold text-slate-200">環境・参考写真 <span class="font-normal text-slate-500">（任意）</span></legend>
+          <label for="scene-image" class="upload-area flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-slate-600 bg-slate-900/70 px-4 py-6 text-center transition hover:border-amber-400">
+            <span class="text-2xl" aria-hidden="true">🖼️</span>
+            <span class="mt-2 font-semibold text-slate-200">写真を撮影・選択する</span>
+            <span class="mt-1 text-xs text-slate-400">画像は送信されません。明るさを端末内で解析します。</span>
+            <input id="scene-image" class="sr-only" type="file" accept="image/*" capture="environment">
+          </label>
+          <div id="image-preview-wrap" class="mt-3 hidden">
+            <img id="image-preview" class="max-h-72 w-full rounded-xl object-contain" alt="選択した参考写真のプレビュー">
+            <p id="image-analysis" class="mt-2 text-xs text-slate-400" aria-live="polite"></p>
+            <button id="remove-image" class="mt-2 text-sm font-semibold text-amber-300 underline decoration-amber-500/50 underline-offset-4" type="button">画像を外す</button>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend class="mb-3 text-sm font-bold text-slate-200">天候・時間帯 <span class="text-xs text-amber-400 font-normal">（どれか1つ選択）</span></legend>
+          <div class="flex flex-wrap gap-2">
+            <button class="choice-pill is-selected" type="button" data-group="scene" data-value="sunny" aria-pressed="true">☀️ 晴天・屋外</button>
+            <button class="choice-pill" type="button" data-group="scene" data-value="cloudy" aria-pressed="false">⛅ 曇り・日陰</button>
+            <button class="choice-pill" type="button" data-group="scene" data-value="indoor" aria-pressed="false">☕ 室内・カフェ</button>
+            <button class="choice-pill" type="button" data-group="scene" data-value="dusk" aria-pressed="false">🌆 夕暮れ</button>
+            <button class="choice-pill" type="button" data-group="scene" data-value="night" aria-pressed="false">🌙 夜景</button>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend class="mb-3 text-sm font-bold text-slate-200">特殊な環境・被写体の動き <span class="font-normal text-slate-500">（複数選択可）</span></legend>
+          <div class="flex flex-wrap gap-2">
+            <button class="choice-pill" type="button" data-group="extra" data-value="fast" aria-pressed="false">🏃‍♂️ 早く動くもの</button>
+            <button class="choice-pill" type="button" data-group="extra" data-value="snow" aria-pressed="false">❄️ 雪景色・海（白飛び注意）</button>
+            <button class="choice-pill" type="button" data-group="extra" data-value="stars" aria-pressed="false">✨ 星空</button>
+          </div>
+        </fieldset>
+
+        <div>
+          <label for="purpose" class="mb-2 block text-sm font-bold text-slate-200">撮りたい写真のイメージ</label>
+          <select id="purpose" class="field-control w-full rounded-xl px-3 py-3">
+            <option value="bokeh">背景を大きくボカしたい</option>
+            <option value="freeze">動く被写体をブレずに止めたい</option>
+            <option value="landscape">手前から奥までくっきり</option>
+            <option value="handheld">手持ちで夜景</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="memo" class="mb-2 block text-sm font-bold text-slate-200">状況メモ <span class="font-normal text-slate-500">（任意）</span></label>
+          <textarea id="memo" class="field-control min-h-24 w-full resize-y rounded-xl px-3 py-3" maxlength="240" placeholder="例: 夕方の公園で走る犬（いつ？どこで？なにを撮る？）"></textarea>
+        </div>
+
+        <button class="w-full rounded-xl bg-amber-400 px-5 py-4 text-base font-extrabold text-slate-950 shadow-lg shadow-amber-950/30 transition hover:bg-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300" type="submit">
+          おすすめ設定を提案する
+        </button>
+        <p id="app-status" class="min-h-5 text-sm text-slate-300" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="result-section" class="panel hidden rounded-2xl border border-amber-500/30 bg-slate-800/70 p-4 shadow-xl sm:p-6" aria-labelledby="result-title" aria-live="polite">
+      <div class="mb-5">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">おすすめ設定</p>
+        <h2 id="result-title" class="mt-1 text-xl font-bold">まずはこの設定から</h2>
+      </div>
+      <div class="grid grid-cols-3 gap-2 sm:gap-4">
+        <article class="setting-card rounded-xl border border-slate-700 bg-slate-900 p-3 text-center sm:p-5">
+          <h3 class="text-xs font-semibold text-slate-400 sm:text-sm">F値（絞り）</h3>
+          <p id="result-aperture" class="setting-value mt-2 text-2xl font-black text-amber-300 sm:text-4xl"></p>
+        </article>
+        <article class="setting-card rounded-xl border border-slate-700 bg-slate-900 p-3 text-center sm:p-5">
+          <h3 class="text-xs font-semibold text-slate-400 sm:text-sm">SS（シャッター）</h3>
+          <p id="result-shutter" class="setting-value mt-2 text-2xl font-black text-amber-300 sm:text-4xl"></p>
+        </article>
+        <article class="setting-card rounded-xl border border-slate-700 bg-slate-900 p-3 text-center sm:p-5">
+          <h3 class="text-xs font-semibold text-slate-400 sm:text-sm">ISO感度</h3>
+          <p id="result-iso" class="setting-value mt-2 text-2xl font-black text-amber-300 sm:text-4xl"></p>
+        </article>
+      </div>
+      <div class="mt-5 space-y-4 rounded-xl border border-slate-700 bg-slate-900/70 p-4 sm:p-5">
+        <div>
+          <h3 class="font-bold text-slate-100">この設定にした理由</h3>
+          <p id="result-reason" class="mt-2 text-sm leading-6 text-slate-300"></p>
+        </div>
+        <div>
+          <h3 class="font-bold text-slate-100">カメラ操作のヒント</h3>
+          <p id="result-advice" class="mt-2 text-sm leading-6 text-slate-300"></p>
+        </div>
+        <p id="result-warning" class="hidden rounded-lg border border-amber-700/70 bg-amber-950/50 p-3 text-sm leading-6 text-amber-200"></p>
+        <p class="text-xs leading-5 text-slate-500">設定は撮影の目安です。レンズの開放F値、焦点距離、カメラの手ブレ補正や測光結果によって調整してください。</p>
+      </div>
+    </section>
+
+    <section class="panel rounded-2xl border border-slate-800 bg-slate-800/60 p-4 shadow-xl sm:p-6" aria-labelledby="history-title">
+      <div class="mb-4 flex items-center justify-between gap-3">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">この端末に保存</p>
+          <h2 id="history-title" class="mt-1 text-xl font-bold">提案履歴</h2>
+        </div>
+        <button id="clear-history" class="rounded-lg border border-slate-600 px-3 py-2 text-sm font-semibold text-slate-300 transition hover:border-rose-400 hover:text-rose-300" type="button">履歴を全削除</button>
+      </div>
+      <p id="history-empty" class="py-5 text-center text-sm text-slate-500">まだ履歴はありません。</p>
+      <ol id="history-list" class="space-y-3" aria-live="polite"></ol>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800 px-4 py-5 text-center text-xs text-slate-500">
+    CamGuide — 写真・メモ・履歴はこのブラウザ内でのみ扱います。
+  </footer>
+</body>
+</html>
