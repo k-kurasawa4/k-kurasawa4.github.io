@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F7FAFC">
+  <meta name="description" content="ペンタラク・マリンワールドの生きもの図鑑。みんなの推しランキングと、時間帯ごとの活動リズムを紹介します。">
+  <title>生きもの図鑑・推しランキング | ペンタラク・マリンワールド</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="creatures">
+  <div data-site-header></div>
+  <main>
+    <section class="page-hero">
+      <p class="eyebrow">CREATURES &amp; FAVORITES</p>
+      <h1>会いに行く前に、<br class="mobile-break">知っておきたいこと。</h1>
+      <p>人気の生きものも、よく動く時間も。<br>観察の手がかりをひとまとめにしました。</p>
+      <div class="breadcrumb"><a href="index.html">HOME</a><span>/</span><span>CREATURES</span></div>
+    </section>
+    <section class="section section--catalog">
+      <div class="catalog-intro">
+        <div><p class="eyebrow">THE COLLECTION</p><h2>推し生きものランキング</h2></div>
+        <p>票数は初期集計に、こちらのページからの投稿分を加算しています。</p>
+      </div>
+      <div class="catalog-controls">
+        <div class="filter-group" role="group" aria-label="エリアで絞り込む" data-area-filters></div>
+        <label class="sort-control">並び替え
+          <select data-creature-sort>
+            <option value="popular">推し人気順</option>
+            <option value="area">エリア別</option>
+          </select>
+        </label>
+      </div>
+      <div class="ranking-list" data-creature-list></div>
+    </section>
+    <section class="rhythm-legend">
+      <div><p class="eyebrow">HOW TO READ</p><h2>活動リズムの見かた</h2><p>投稿された観察メモから、時間帯ごとの傾向を表示しています。生きものの様子は日によって変わります。</p></div>
+      <div class="legend-items"><span><i class="legend-dot legend-dot--active"></i>活発</span><span><i class="legend-dot legend-dot--rest"></i>お休み</span><span><i class="legend-dot legend-dot--feed"></i>えさやり・イベント</span><span><i class="legend-dot legend-dot--observe"></i>観察メモ</span></div>
+    </section>
+  </main>
+  <div data-site-footer></div>
+</body>
+</html>
