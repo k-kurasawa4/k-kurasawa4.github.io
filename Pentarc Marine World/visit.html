@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F7FAFC">
   <meta name="description" content="観察レポートの投稿やチケット料金のシミュレーションはこちら。ペンタラク・マリンワールドへの来館を計画できます。">
-  <title>投稿・チケット予約・ご案内 | ペンタラク・マリンワールド</title>
+  <title>投稿・料金シミュレーション・ご案内 | ペンタラク・マリンワールド</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -40,6 +40,14 @@
             <label>今日の推し生きもの
               <select name="creature" required data-report-creature></select>
             </label>
+            <label>生きものの活動状態
+              <select name="activity" required>
+                <option value="">選択してください</option>
+                <option value="活発">活発</option>
+                <option value="お休み">お休み</option>
+                <option value="どちらともいえない">どちらともいえない</option>
+              </select>
+            </label>
             <label>その時の様子 <span class="label-note">任意</span>
               <textarea name="observation" rows="3" maxlength="180" placeholder="どんな行動をしていましたか？"></textarea>
             </label>
@@ -50,7 +58,7 @@
             <p class="form-feedback" data-report-feedback aria-live="polite"></p>
           </form>
           <div class="submission-preview" data-report-preview aria-live="polite" hidden></div>
-          <div class="integration-note"><strong>連携について</strong><p>現在はプレビューモードです。Googleフォーム／スプレッドシートの接続先は未設定です。実データ連携を行う場合は <code>js/data.js</code> の設定箇所に接続先を追加してください。</p></div>
+          <div class="integration-note"><strong>連携について</strong><p>接続先が未設定のため、投稿はこのブラウザーの localStorage に保存されます。Googleフォーム／スプレッドシート連携は、接続仕様とURLが確定してから設定します。</p></div>
         </section>
 
         <section class="panel ticket-panel" id="ticket" aria-labelledby="ticket-title">
@@ -60,7 +68,7 @@
             <label>来館時間帯<select name="slot" required data-ticket-slot></select></label>
             <div class="quantity-list" data-ticket-quantities></div>
             <div class="total-row"><span>合計金額</span><strong data-ticket-total>¥0</strong></div>
-            <button class="button button--amber" type="submit">予約内容を確認する <span aria-hidden="true">→</span></button>
+            <button class="button button--amber" type="submit">試算内容を確認する <span aria-hidden="true">→</span></button>
             <p class="form-feedback" data-ticket-feedback aria-live="polite"></p>
           </form>
           <div class="booking-preview" data-booking-preview hidden></div>
@@ -71,7 +79,7 @@
         <section class="aside-card" aria-labelledby="info-title">
           <p class="eyebrow">BEFORE YOU VISIT</p><h2 id="info-title">来館前のご案内</h2>
           <dl class="info-list">
-            <div><dt>観覧時間帯データ</dt><dd>9時台〜16時台</dd></div>
+            <div><dt>観覧時間帯データ</dt><dd data-hours-range>9時台〜16時台</dd></div>
             <div><dt>チケット料金</dt><dd>大人 ¥2,400<br>中高生 ¥1,500<br>幼児 ¥800</dd></div>
             <div><dt>施設情報</dt><dd>営業時間・所在地などの詳細は、公開前に施設情報をご設定ください。</dd></div>
           </dl>
